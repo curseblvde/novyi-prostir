@@ -17,6 +17,9 @@
     <!-- Етап 3: Підключення Tailwind CSS через CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
     <!-- Користувацькі стилі -->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -90,6 +93,9 @@
                     <h1 id="hero-heading" class="font-['Raleway',sans-serif] text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold leading-tight mb-4">
                         Дизайн інтер'єру з прозорою ціною та реальним результатом
                     </h1>
+                    <p class="text-sm sm:text-base font-medium text-zinc-300 min-h-[24px] mt-3">
+                        Реалізуємо під ключ: <span id="typed-text" class="text-[#c85a28] font-semibold"></span>
+                    </p>
                     <p class="text-sm sm:text-base text-zinc-400 mb-6 max-w-[48ch]">
                         Створюємо простори без «намальованих» витрат: за фіксованим кошторисом, з 3D-візуалізацією та будівництвом.
                     </p>
@@ -115,14 +121,27 @@
                 </div>
 
                 <figure class="lg:col-span-6">
-                    <div class="min-h-[260px] sm:min-h-[380px] lg:min-h-[420px] bg-[#242427] border border-[#333338] rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2 text-zinc-400">
-                        <i class="fas fa-cube text-2xl text-[#c85a28] mb-1" aria-hidden="true"></i>
-                        <p class="text-sm text-white font-medium">Інтерактивна 3D-панорама реалізованого інтер'єру</p>
-                        <p class="text-xs text-zinc-400">Клікніть або перетягніть для огляду</p>
-                        <span class="text-xs text-zinc-300 mt-1">ЖК Новопечерські Липки • 140 м²</span>
-                    </div>
-                </figure>
+                    <div class="lg:col-span-6">
+    <a href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+       data-fancybox="hero-preview"
+       data-caption="Реалізований інтер'єр — ЖК Новопечерські Липки, 140 м²"
+       class="group relative block w-full h-[320px] sm:h-[400px] rounded-xl overflow-hidden border border-[#333338] shadow-2xl cursor-zoom-in">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+             alt="Реалізований інтер'єр квартири 140 м²"
+             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
+            <div>
+                <span class="inline-block px-2.5 py-1 mb-2 text-[11px] font-semibold bg-[#c85a28] text-white rounded">Реалізований об'єкт</span>
+                <p class="text-sm font-semibold text-white">ЖК Новопечерські Липки • 140 м²</p>
+                <p class="text-xs text-zinc-300">Натисніть, щоб переглянути у повній якості</p>
             </div>
+            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0 group-hover:bg-[#c85a28] transition">
+                <i class="fas fa-expand" aria-hidden="true"></i>
+            </span>
+        </div>
+    </a>
+</div>
         </section>
 
         <!-- 2. СЕКЦІЯ ПОРІВНЯННЯ ДО / ПІСЛЯ -->
@@ -132,28 +151,32 @@
                     Реальний результат замість «намальованих» рендерів
                 </h2>
 
-                <figure class="relative max-w-[920px] mx-auto rounded-xl overflow-hidden shadow-lg">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 h-[320px] sm:h-[420px]">
-                        <div class="h-full overflow-hidden">
-                            <img src="assets/images/before.webp"
-                                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/before.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/before.jpg';}"
-                                 alt="Приміщення на етапі чорнового будівництва"
-                                 loading="lazy"
-                                 class="w-full h-full object-cover">
-                        </div>
-                        <div class="h-full overflow-hidden">
-                            <img src="assets/images/after.webp"
-                                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/after.jpg';}"
-                                 alt="Готовий реалізований інтер'єр з панорамними вікнами"
-                                 loading="lazy"
-                                 class="w-full h-full object-cover">
-                        </div>
-                    </div>
-                    <button type="button" class="slider-handle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Повзунок порівняння фото до та після ремонту">
-                        <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
-                        <small>До / Після</small>
-                    </button>
-                </figure>
+                <figure id="compareContainer" class="relative max-w-[680px] mx-auto h-[300px] sm:h-[380px] rounded-xl overflow-hidden shadow-lg select-none">
+    <img src="assets/images/after.webp"
+         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}"
+         alt="Готовий реалізований інтер'єр з панорамними вікнами"
+         loading="lazy"
+         class="w-full h-full object-cover pointer-events-none">
+
+    <img id="compareBefore"
+         src="assets/images/before.webp"
+         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/before.png';}"
+         alt="Приміщення на етапі чорнового будівництва"
+         loading="lazy"
+         class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+         style="clip-path: inset(0 50% 0 0);">
+
+    <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-black/70 text-white text-xs font-semibold rounded-md pointer-events-none">ДО</span>
+    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-[#c85a28]/90 text-white text-xs font-semibold rounded-md pointer-events-none">ПІСЛЯ</span>
+
+    <div id="compareDivider" class="absolute top-0 bottom-0 z-10 w-0.5 bg-white pointer-events-none" style="left: 50%;">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#c85a28] border-2 border-white text-white shadow-lg flex items-center justify-center text-xs font-bold">
+            <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <input id="compareRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="Порівняння до та після" class="absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize m-0">
+        </figure>
 
                 <div class="flex justify-center mt-8">
                     <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 sm:px-6 py-3 bg-[#141414] hover:bg-zinc-800 text-white text-[11px] sm:text-xs font-semibold rounded-md text-center transition duration-200">
@@ -245,13 +268,15 @@
                 </ul>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Картка 1: Особняк на березі озера (Твій локальний файл portfolio-1) -->
+                   <!-- Картка 1: Особняк на березі озера (Твій локальний файл portfolio-1) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="assets/images/portfolio-1.webp"
-                             onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-1.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-1.jpg';}"
-                             alt="Сучасний двоповерховий особняк на березі озера"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="assets/images/portfolio-1.webp" data-fancybox="projects-gallery" data-caption="Особняк на березі озера — 240 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="assets/images/portfolio-1.webp"
+                                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-1.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-1.jpg';}"
+                                 alt="Сучасний двоповерховий особняк на березі озера"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">ЖИТЛО</span>
@@ -268,11 +293,13 @@
 
                     <!-- Картка 2: Сучасний коворкінг у стилі лофт (Твій локальний файл portfolio-2) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="assets/images/portfolio-2.webp"
-                             onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-2.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-2.jpg';}"
-                             alt="Інтер'єр сучасного коворкінгу в стилі лофт"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="assets/images/portfolio-2.webp" data-fancybox="projects-gallery" data-caption="Сучасний коворкінг у стилі лофт — 450 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="assets/images/portfolio-2.webp"
+                                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-2.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-2.jpg';}"
+                                 alt="Інтер'єр сучасного коворкінгу в стилі лофт"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
@@ -289,11 +316,13 @@
 
                     <!-- Картка 3: Пентхаус із видовою терасою (Інтер'єр з панорамним виходом на терасу, бетоном і шпоном горіха) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="assets/images/after.webp"
-                             onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/after.jpg';}"
-                             alt="Пентхаус із панорамним склінням, видовою терасою, бетоном та дерев'яними панелями"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="assets/images/after.webp" data-fancybox="projects-gallery" data-caption="Пентхаус із видовою терасою — 140 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="assets/images/after.webp"
+                                 onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/after.jpg';}"
+                                 alt="Пентхаус із панорамним склінням, видовою терасою, бетоном та дерев'яними панелями"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">ЖИТЛО</span>
@@ -310,10 +339,12 @@
 
                     <!-- Картка 4: Резиденція в сосновому лісі (Сучасний будинок зі склом і деревом прямо серед хвойного лісу) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
-                             alt="Сучасна приватна резиденція з великими вікнами серед густого соснового лісу"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Резиденція в сосновому лісі — 310 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
+                                 alt="Сучасна приватна резиденція з великими вікнами серед густого соснового лісу"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">ЖИТЛО</span>
@@ -330,10 +361,12 @@
 
                     <!-- Картка 5: Шоурум дизайнерських меблів та інтер'єру -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
-                             alt="Просторий шоурум дизайнерських меблів та сучасного освітлення"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Шоурум сучасних меблів та світла — 280 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                                 alt="Просторий шоурум дизайнерських меблів та сучасного освітлення"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
@@ -350,10 +383,12 @@
 
                     <!-- Картка 6: Апартаменти преміум-класу у Львові -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
-                             alt="Сучасний інтер'єр просторих апартаментів у Львові в теплих тонах дерева та каменю"
-                             loading="lazy"
-                             class="w-full h-56 object-cover">
+                        <a href="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Апартаменти з панорамою у Львові — 115 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+                                 alt="Сучасний інтер'єр просторих апартаментів у Львові в теплих тонах дерева та каменю"
+                                 loading="lazy"
+                                 class="w-full h-56 object-cover transition duration-300 hover:scale-105">
+                        </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
                                 <span class="text-[#c85a28]">ЖИТЛО</span>
@@ -366,7 +401,6 @@
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
                         </div>
-                    </article>
                     </article>
                 </div>
 
@@ -411,40 +445,104 @@
         </section>
 
         <!-- 6. СЕКЦІЯ ВІДГУКІВ -->
-        <section class="py-12 md:py-16 lg:py-20 bg-zinc-100" id="reviews" aria-labelledby="reviews-heading">
-            <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-                <h2 id="reviews-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-8">
-                    Що кажуть наші замовники та партнери
-                </h2>
+        <section class="py-12 md:py-16 lg:py-20 bg-[#141414] text-white border-t border-[#242427]" id="reviews" aria-labelledby="reviews-heading">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <h2 id="reviews-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-3">
+            Відгуки наших клієнтів
+        </h2>
+        <p class="text-xs text-zinc-400 text-center mb-10">
+            Реальні враження власників реалізованих квартир, будинків та комерційних об'єктів
+        </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <article class="bg-white p-6 sm:p-7 rounded-xl shadow-sm flex flex-col gap-3.5">
-                        <h3 class="self-start text-[10px] font-bold bg-zinc-100 text-zinc-600 px-2.5 py-1 rounded">
-                            ВІДГУК • Приватний будинок
-                        </h3>
-                        <blockquote class="text-sm font-medium leading-relaxed">
-                            <p>«Кошторис не змінився ні на гривню від початкового розрахунку. Фото повністю відповідають рендерам!»</p>
-                        </blockquote>
-                        <footer>
-                            <cite class="not-italic text-xs text-zinc-500">— Олена М., власниця котеджу 180 м²</cite>
-                        </footer>
-                    </article>
+        <div class="swiper reviews-swiper pb-12 [--swiper-theme-color:#c85a28] [--swiper-navigation-size:24px]">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «Кошторис зафіксували до початку ремонту, і фінальна сума не змінилась ні на гривню. Квартиру 86 м² у Львові здали точно в обіцяний термін.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ОК</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Олександр Коваленко</h4>
+                            <p class="text-xs text-zinc-400">ЖК «Велика Британія», 86 м²</p>
+                        </div>
+                    </div>
+                </div>
 
-                    <article class="bg-white p-6 sm:p-7 rounded-xl shadow-sm flex flex-col gap-3.5">
-                        <h3 class="self-start text-[10px] font-bold bg-zinc-100 text-zinc-600 px-2.5 py-1 rounded">
-                            ВІДГУК • Комерційний об'єкт
-                        </h3>
-                        <blockquote class="text-sm font-medium leading-relaxed">
-                            <p>«Проєкт офісу 1200 м² здали вчасно з вичерпним комплектом робочої документації для підрядників.»</p>
-                        </blockquote>
-                        <footer>
-                            <cite class="not-italic text-xs text-zinc-500">— Дмитро К., CEO девелопера</cite>
-                        </footer>
-                    </article>
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «Неймовірно зручний авторський нагляд: ми майже не приїжджали на об'єкт, усі фотозвіти та погодження матеріалів відбувалися онлайн.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">МР</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Марія Рева</h4>
+                            <p class="text-xs text-zinc-400">Приватний будинок, Сокільники</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «Продумали ергономіку нашого офісу до сантиметра: світлі переговорні, тиха зона для розробників та якісна акустика.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ДМ</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Дмитро Мельник</h4>
+                            <p class="text-xs text-zinc-400">IT-офіс на вул. Науковій, 210 м²</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «3D-візуалізації на 100% збіглися з результатом після ремонту. Особливо сподобалась робота зі світлом і прихованим зберіганням.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ІТ</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Ірина Ткачук</h4>
+                            <p class="text-xs text-zinc-400">Апартаменти у центрі, 64 м²</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «Замовляли проєктування кав'ярні під ключ. Команда допомогла з інженерними мережами, освітленням та меблями власного виробництва.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">АС</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Андрій Савченко</h4>
+                            <p class="text-xs text-zinc-400">Комерційний простір, 115 м²</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
 
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+    </section>
 <!-- 7. СЕКЦІЯ КОНСУЛЬТАЦІЇ (ЛР №9: Адаптивна форма + клієнтська валідація) -->
         <section class="py-12 md:py-16 lg:py-20 bg-[#141414] text-white" id="consultation" aria-labelledby="consultation-heading">
             <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
@@ -609,6 +707,11 @@
             </button>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="assets/js/plugins.js"></script>
 
     <!-- Підключення клієнтської валідації (ЛР №9) -->
     <script src="assets/js/validation.js"></script>
