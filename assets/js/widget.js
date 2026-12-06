@@ -173,7 +173,7 @@
 
         if (valueText) {
             const valueSpan = document.createElement('span');
-            valueSpan.className = 'font-semibold text-white shrink-0';
+            valueSpan.className = 'font-semibold text-white lining-nums tabular-nums shrink-0';
             valueSpan.textContent = valueText;
             li.appendChild(valueSpan);
         }

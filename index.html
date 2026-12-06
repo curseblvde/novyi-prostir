@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="only light">
     <title>Новий простір — Архітектурне бюро повного циклу</title>
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
 
     <!-- Google Fonts: Inter та Raleway -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -224,7 +225,7 @@
                                    inputmode="numeric"
                                    aria-describedby="calc-area-hint calc-error-area"
                                    aria-invalid="false"
-                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm font-semibold text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors">
+                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm font-semibold lining-nums tabular-nums text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors">
                             <p id="calc-error-area" role="alert" class="hidden text-xs text-red-500 mt-1.5"></p>
 
                             <label for="calc-area-range" class="sr-only">Повзунок вибору площі об'єкта у квадратних метрах</label>
@@ -328,21 +329,21 @@
                             <output id="calc-total"
                                     for="calc-area calc-object-type calc-package-planning calc-package-design calc-package-turnkey calc-supervision calc-viz3d"
                                     aria-live="polite"
-                                    class="block font-['Raleway',sans-serif] text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                    class="block font-['Inter',sans-serif] lining-nums tabular-nums text-3xl sm:text-4xl font-bold text-white tracking-tight">
                                 $4 675
                             </output>
                         </div>
 
-                        <ul id="calc-breakdown" aria-live="polite" class="space-y-2.5 text-xs text-zinc-300 border-t border-b border-[#2c2c30] py-4">
+                        <ul id="calc-breakdown" aria-live="polite" class="space-y-2.5 text-xs text-zinc-300 lining-nums tabular-nums border-t border-b border-[#2c2c30] py-4">
                             <li class="flex items-center justify-between gap-3">
                                 <span>Базовий розрахунок (85 м² × $55 × 1.0)</span>
-                                <span class="font-semibold text-white shrink-0">$4 675</span>
+                                <span class="font-semibold text-white lining-nums tabular-nums shrink-0">$4 675</span>
                             </li>
                         </ul>
 
                         <div class="bg-[#1c1c1e] border border-[#333338] rounded-lg px-4 py-3 flex items-center justify-between gap-3">
                             <span class="text-xs text-zinc-400">Орієнтовний термін реалізації</span>
-                            <p id="calc-timeline" aria-live="polite" class="text-sm font-semibold text-white shrink-0">5–7 тижнів</p>
+                            <p id="calc-timeline" aria-live="polite" class="text-sm font-semibold text-white lining-nums tabular-nums shrink-0">5–7 тижнів</p>
                         </div>
 
                         <button type="button"
@@ -643,6 +644,22 @@
                         <div>
                             <h4 class="font-semibold text-sm text-white">Андрій Савченко</h4>
                             <p class="text-xs text-zinc-400">Комерційний простір, 115 м²</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed italic">
+                            «Попередній розрахунок у калькуляторі чітко зорієнтував нас за бюджетом ще до першої зустрічі. Реалізація під ключ пройшла спокійно та точно за графіком.»
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ОБ</div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-white">Олена Бондаренко</h4>
+                            <p class="text-xs text-zinc-400">Дворівневий пентхаус, 145 м²</p>
                         </div>
                     </div>
                 </div>
