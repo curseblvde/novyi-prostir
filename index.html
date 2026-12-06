@@ -186,65 +186,176 @@
             </div>
         </section>
 
-        <!-- 3. СЕКЦІЯ КАЛЬКУЛЯТОРА БЮДЖЕТУ -->
-        <section class="py-12 md:py-16 lg:py-20 bg-white" id="calculator" aria-labelledby="calculator-heading">
+        <!-- 3. СЕКЦІЯ КАЛЬКУЛЯТОРА БЮДЖЕТУ (ЛР №11: Інтерактивний віджет + Defensive Programming) -->
+        <section class="py-12 md:py-16 lg:py-20 bg-white border-t border-zinc-100" id="calculator" aria-labelledby="calculator-heading">
             <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-                <h2 id="calculator-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-2">
-                    Розрахуйте орієнтовний бюджет проєкту
-                </h2>
-                <p class="text-xs text-zinc-500 text-center mb-8">Крок 1 з 3 • Це займе не більше хвилини</p>
+                <div class="text-center max-w-[640px] mx-auto mb-8 md:mb-10">
+                    <span class="inline-block px-3 py-1 bg-zinc-100 border border-zinc-200 rounded text-[11px] font-semibold uppercase tracking-wider text-[#c85a28] mb-3">
+                        Інтерактивний кошторис
+                    </span>
+                    <h2 id="calculator-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-[#141414] mb-2">
+                        Розрахуйте орієнтовний бюджет проєкту
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-500">
+                        Оберіть параметри вашого об'єкта — вартість оновлюється миттєво
+                    </p>
+                </div>
 
-                <form class="max-w-[720px] mx-auto p-4 sm:p-8 md:p-9 bg-white border border-zinc-200 rounded-2xl shadow-sm flex flex-col gap-6" action="#" method="post">
-                    <div class="max-w-[240px] mx-auto w-full text-center">
-                        <label for="room-area" class="block text-xs font-semibold mb-2">Площа приміщення</label>
-                        <input type="text" id="room-area" name="area" value="85 м²" class="w-full px-3.5 py-2.5 border border-zinc-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#c85a28]">
+                <form id="calc-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start bg-zinc-50 border border-zinc-200 rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm" action="#" method="post">
+                    <!-- Ліва колонка: Параметри керування -->
+                    <div class="lg:col-span-7 min-w-0 flex flex-col gap-6">
+                        <!-- Параметр 1 + 2: Площа об'єкта (number + range) -->
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="calc-area" class="block text-xs font-semibold text-[#141414]">
+                                    Площа об'єкта (м²)
+                                </label>
+                                <span class="text-[11px] font-medium text-zinc-500">20 – 1000 м²</span>
+                            </div>
+
+                            <input type="number"
+                                   id="calc-area"
+                                   name="calc-area"
+                                   min="20"
+                                   max="1000"
+                                   step="1"
+                                   value="85"
+                                   required
+                                   inputmode="numeric"
+                                   aria-describedby="calc-area-hint calc-error-area"
+                                   aria-invalid="false"
+                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm font-semibold text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors">
+                            <p id="calc-error-area" role="alert" class="hidden text-xs text-red-500 mt-1.5"></p>
+
+                            <label for="calc-area-range" class="sr-only">Повзунок вибору площі об'єкта у квадратних метрах</label>
+                            <input type="range"
+                                   id="calc-area-range"
+                                   min="20"
+                                   max="1000"
+                                   step="1"
+                                   value="85"
+                                   aria-label="Повзунок вибору площі об'єкта у квадратних метрах"
+                                   class="w-full mt-3 accent-[#c85a28] cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-zinc-500 mt-1" aria-hidden="true">
+                                <span>20 м²</span>
+                                <span>500 м²</span>
+                                <span>1000 м²</span>
+                            </div>
+                            <p id="calc-area-hint" class="text-[11px] text-zinc-500 mt-1">
+                                Допустимий діапазон: від 20 до 1000 м² (ціле число).
+                            </p>
+                        </div>
+
+                        <!-- Параметр 3: Тип об'єкта (select) -->
+                        <div>
+                            <label for="calc-object-type" class="block text-xs font-semibold text-[#141414] mb-1.5">
+                                Тип об'єкта
+                            </label>
+                            <select id="calc-object-type"
+                                    name="calc-object-type"
+                                    class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors cursor-pointer">
+                                <option value="apartment" selected>Квартира (коефіцієнт ×1.0)</option>
+                                <option value="house">Приватний будинок (коефіцієнт ×1.15)</option>
+                                <option value="commercial">Комерційний простір / офіс (коефіцієнт ×1.25)</option>
+                            </select>
+                        </div>
+
+                        <!-- Параметр 4: Пакет послуг (radio-картки) -->
+                        <fieldset class="border-0 p-0 m-0">
+                            <legend class="block text-xs font-semibold text-[#141414] mb-2.5">Пакет послуг</legend>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="min-w-0">
+                                    <input type="radio" id="calc-package-planning" name="calc-package" value="planning" class="peer sr-only">
+                                    <label for="calc-package-planning" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                        <span class="block text-xs font-bold text-[#141414]">Планувальне рішення</span>
+                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$25/м²</span>
+                                    </label>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <input type="radio" id="calc-package-design" name="calc-package" value="design" checked class="peer sr-only">
+                                    <label for="calc-package-design" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                        <span class="block text-xs font-bold text-[#141414]">Повний дизайн-проєкт</span>
+                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$55/м²</span>
+                                    </label>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <input type="radio" id="calc-package-turnkey" name="calc-package" value="turnkey" class="peer sr-only">
+                                    <label for="calc-package-turnkey" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                        <span class="block text-xs font-bold text-[#141414]">Реалізація «під ключ»</span>
+                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$95/м²</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Параметр 5: Додаткові опції (checkbox) -->
+                        <fieldset class="border-0 p-0 m-0">
+                            <legend class="block text-xs font-semibold text-[#141414] mb-2.5">Додаткові опції</legend>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label for="calc-supervision" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#c85a28]/70 transition-colors min-w-0">
+                                    <input type="checkbox"
+                                           id="calc-supervision"
+                                           name="calc-supervision"
+                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#c85a28] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                    <span class="flex flex-col gap-0.5 min-w-0">
+                                        <span class="text-xs font-bold text-[#141414]">Авторський нагляд</span>
+                                        <span class="text-[11px] font-semibold text-[#c85a28]">+$600 фіксовано</span>
+                                    </span>
+                                </label>
+
+                                <label for="calc-viz3d" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#c85a28]/70 transition-colors min-w-0">
+                                    <input type="checkbox"
+                                           id="calc-viz3d"
+                                           name="calc-viz3d"
+                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#c85a28] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                    <span class="flex flex-col gap-0.5 min-w-0">
+                                        <span class="text-xs font-bold text-[#141414]">3D-візуалізація та комплектація</span>
+                                        <span class="text-[11px] font-semibold text-[#c85a28]">+$10/м²</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
                     </div>
 
-                    <fieldset class="border-0">
-                        <legend class="block text-xs font-semibold text-center mb-2.5">Тип об'єкта</legend>
-                        <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Вибір типу об'єкта">
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-[#141414] bg-[#141414] text-white text-xs font-medium transition" aria-pressed="true">Новобудова</button>
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-zinc-300 bg-white text-[#141414] hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Вторинне житло</button>
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-zinc-300 bg-white text-[#141414] hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Комерційне приміщення</button>
+                    <!-- Права колонка: Підсумок розрахунку -->
+                    <aside class="lg:col-span-5 min-w-0 lg:sticky lg:top-24 bg-[#141414] text-white rounded-xl p-5 sm:p-6 md:p-7 border border-[#2c2c30] shadow-lg flex flex-col gap-5" aria-label="Підсумок розрахунку бюджету">
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+                                Орієнтовний бюджет
+                            </span>
+                            <output id="calc-total"
+                                    for="calc-area calc-object-type calc-package-planning calc-package-design calc-package-turnkey calc-supervision calc-viz3d"
+                                    aria-live="polite"
+                                    class="block font-['Raleway',sans-serif] text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                $4 675
+                            </output>
                         </div>
-                    </fieldset>
 
-                    <aside class="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-5 text-xs text-blue-900 max-w-[480px] mx-auto flex flex-col gap-2" aria-label="Інформація про обраний тип об'єкта">
-                        <p><strong>НОВОБУДОВА:</strong> об'єкти з нуля без демонтажу стін.</p>
-                        <p>До складу входить перепланування, інженерні мережі та повна 3D-візуалізація.</p>
-                        <div class="flex flex-wrap gap-2 mt-1">
-                            <a href="#portfolio" class="inline-flex items-center justify-center min-h-[36px] px-3 py-2 bg-[#141414] text-white text-[11px] font-semibold rounded hover:bg-zinc-800 transition">ДИВИТИСЬ ПРИКЛАД ПРОЄКТУ</a>
-                            <a href="#consultation" class="inline-flex items-center justify-center min-h-[36px] px-3 py-2 bg-white border border-zinc-300 text-[#141414] text-[11px] font-semibold rounded hover:border-[#141414] transition">ЗАДАТИ ПИТАННЯ АРХІТЕКТОРУ</a>
+                        <ul id="calc-breakdown" aria-live="polite" class="space-y-2.5 text-xs text-zinc-300 border-t border-b border-[#2c2c30] py-4">
+                            <li class="flex items-center justify-between gap-3">
+                                <span>Базовий розрахунок (85 м² × $55 × 1.0)</span>
+                                <span class="font-semibold text-white shrink-0">$4 675</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-[#1c1c1e] border border-[#333338] rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+                            <span class="text-xs text-zinc-400">Орієнтовний термін реалізації</span>
+                            <p id="calc-timeline" aria-live="polite" class="text-sm font-semibold text-white shrink-0">5–7 тижнів</p>
                         </div>
-                    </aside>
 
-                    <fieldset class="border-0">
-                        <legend class="block text-xs font-semibold text-center mb-2.5">Пакет послуг</legend>
-                        <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Вибір пакету послуг">
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-zinc-300 bg-white text-[#141414] hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Базовий (креслення)</button>
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-[#141414] bg-[#141414] text-white text-xs font-medium transition" aria-pressed="true">• Повний дизайн-проєкт</button>
-                            <button type="button" class="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-md border border-zinc-300 bg-white text-[#141414] hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Під ключ з авторським наглядом</button>
-                        </div>
-                    </fieldset>
+                        <button type="button"
+                                id="calc-cta-btn"
+                                aria-disabled="false"
+                                class="w-full min-h-[46px] px-5 py-3 bg-[#c85a28] hover:bg-[#ae481b] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#c85a28]">
+                            Зафіксувати розрахунок і отримати консультацію
+                        </button>
 
-                    <div class="bg-[#e6f4ea] text-[#1e4620] p-4 sm:p-5 rounded-lg flex flex-col gap-1">
-                        <span class="text-[10px] font-bold tracking-wider">РЕЗУЛЬТАТ РОЗРАХУНКУ</span>
-                        <output class="text-base sm:text-xl font-bold" aria-live="polite">Орієнтовний діапазон: $15 000 – $18 000</output>
-                    </div>
-
-                    <div>
-                        <label for="calc-email" class="block text-xs font-semibold mb-2">Отримати детальний розрахунок на пошту</label>
-                        <div class="flex flex-col sm:flex-row gap-2.5 max-w-[480px]">
-                            <input type="email" id="calc-email" name="email" placeholder="name@example.com" required class="w-full px-3.5 py-2.5 border border-zinc-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#c85a28]">
-                            <button type="submit" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-[#141414] hover:bg-zinc-800 text-white text-xs font-semibold rounded-md transition">
-                                Отримати детальний кошторис
-                            </button>
-                        </div>
-                        <p class="mt-3 p-3 bg-[#e6f4ea] text-[#1e4620] rounded-md text-xs flex items-start sm:items-center gap-2" role="status">
-                            <i class="fas fa-check-circle shrink-0 mt-0.5 sm:mt-0" aria-hidden="true"></i>
-                            <span>Орієнтовний термін — 6 тижнів • <strong>Детальний кошторис по етапах успішно надіслано на вашу пошту!</strong></span>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed">
+                            Фінальний кошторис фіксується у договорі після замірів об'єкта.
                         </p>
-                    </div>
+                    </aside>
                 </form>
             </div>
         </section>
@@ -715,6 +826,9 @@
 
     <!-- Підключення клієнтської валідації (ЛР №9) -->
     <script src="assets/js/validation.js"></script>
+
+    <!-- Підключення інтерактивного калькулятора бюджету (ЛР №11) -->
+    <script src="assets/js/widget.js"></script>
    
 </body>
 </html>
