@@ -1,0 +1,77 @@
+name: CI/CD — Перевірка якості та деплой на Vercel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  ci-check:
+    name: CI — Перевірка синтаксису, структури та безпеки
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштування Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Перевірка синтаксису JavaScript (node --check)
+        run: |
+          for file in assets/js/*.js; do
+            echo "Checking JS syntax: $file"
+            node --check "$file"
+          done
+
+      - name: Перевірка наявності ключових продакшн-файлів
+        run: |
+          for path in index.html assets/css/tailwind.min.css robots.txt sitemap.xml; do
+            if [ ! -s "$path" ]; then
+              echo "::error::Відсутній або порожній обов'язковий файл: $path"
+              exit 1
+            fi
+            echo "Verified: $path"
+          done
+
+      - name: Перевірка безпеки widget.js (відсутність небезпечних innerHTML)
+        run: |
+          if grep -En '\.(innerHTML|outerHTML)[[:space:]]*=' assets/js/widget.js; then
+            echo "::error::Виявлено небезпечне використання innerHTML/outerHTML у assets/js/widget.js!"
+            exit 1
+          fi
+          echo "Security check passed: небезпечні виклики innerHTML відсутні."
+
+  deploy-production:
+    name: CD — Автоматичний деплой на Vercel (Production)
+    needs: ci-check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Checkout репозиторію
+        uses: actions/checkout@v4
+
+      - name: Налаштування Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Встановлення Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Отримання конфігурації проєкту Vercel (Production)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Збірка продакшн-артефактів Vercel
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Публікація готової збірки на Vercel Production
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

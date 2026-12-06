@@ -1,9 +1,9 @@
 /* ==========================================================================
-   КОРИСТУВАЦЬКІ СТИЛІ CSS (ЛР №6 — Етап 14)
+   КОРИСТУВАЦЬКІ СТИЛІ CSS (ЛР №6 + ЛР №12: Доступність та продуктивність)
    ========================================================================== */
 :root {
     color-scheme: only light;
-    --color-primary: #c85a28;
+    --color-primary: #b54d1e;
     --color-secondary: #141414;
 }
 
@@ -13,6 +13,14 @@ body {
     background-color: #ffffff;
     overflow-x: hidden;
     max-width: 100%;
+}
+
+/* Резервування ширини іконок Font Awesome для уникнення CLS при неблокуючому завантаженні */
+.fas,
+.fab {
+    display: inline-block;
+    width: 1.1em;
+    text-align: center;
 }
 
 /* Специфічний контрол повзунка порівняння До/Після */
@@ -37,4 +45,50 @@ body {
 
 .slider-handle small {
     font-size: 7px;
+}
+
+/* Доступні мобільні тач-зони (>= 44x44 px) для пагінації та навігації Swiper */
+.reviews-swiper {
+    padding-bottom: 3.5rem;
+}
+
+.reviews-swiper .swiper-pagination {
+    bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.reviews-swiper .swiper-pagination-bullet {
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 17px;
+    background-color: rgba(255, 255, 255, 0.45);
+    background-clip: content-box;
+    opacity: 1;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reviews-swiper .swiper-pagination-bullet-active {
+    background-color: #e87540;
+}
+
+.reviews-swiper .swiper-button-prev,
+.reviews-swiper .swiper-button-next {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background-color: rgba(20, 20, 20, 0.88);
+    border: 1px solid #333338;
+    color: #ffffff;
+}
+
+.reviews-swiper .swiper-button-prev::after,
+.reviews-swiper .swiper-button-next::after {
+    font-size: 16px;
+    font-weight: 700;
 }

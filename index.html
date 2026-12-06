@@ -4,27 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="only light">
-    <title>Новий простір — Архітектурне бюро повного циклу</title>
+    <title>Новий простір — Архітектурне бюро повного циклу | Дизайн інтер'єру</title>
+    <meta name="description" content="Архітектурне бюро повного циклу «Новий простір» (Львів, Київ): дизайн інтер'єру, 3D-візуалізація, авторський нагляд та реалізація під ключ за фіксованим кошторисом.">
+    <link rel="canonical" href="https://novyi-prostir.vercel.app/">
+
+    <!-- Open Graph метатеги для соціальних мереж -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="Новий простір — Архітектурне бюро повного циклу">
+    <meta property="og:description" content="Дизайн інтер'єру з прозорою ціною та реальним результатом: фіксований кошторис, 3D-візуалізація та реалізація під ключ.">
+    <meta property="og:url" content="https://novyi-prostir.vercel.app/">
+    <meta property="og:image" content="https://novyi-prostir.vercel.app/assets/images/after.webp">
+
     <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
 
-    <!-- Google Fonts: Inter та Raleway -->
+    <!-- Preconnect для критичних зовнішніх ресурсів -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Preload LCP-зображення першого екрана (локальний оптимізований WebP) -->
+    <link rel="preload" as="image"
+          href="assets/images/hero.webp"
+          imagesrcset="assets/images/hero-sm.webp 640w, assets/images/hero.webp 800w"
+          imagesizes="(max-width: 640px) 92vw, (max-width: 1024px) 94vw, 550px"
+          fetchpriority="high">
 
-    <!-- Етап 3: Підключення Tailwind CSS через CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Продакшн мініфікований Tailwind CSS (ЛР №12) -->
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <!-- Неблокуюче завантаження користувацьких стилів для нижніх секцій (Swiper / шторка) -->
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/style.css"></noscript>
 
-    <!-- Користувацькі стилі -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Неблокуюче завантаження Google Fonts: Inter та Raleway -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@600;700;800&display=swap"></noscript>
+
+    <!-- Неблокуюче завантаження Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+
+    <!-- Неблокуюче завантаження стилів Swiper та Fancybox -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"></noscript>
 </head>
-<body class="bg-white text-[#141414] font-['Inter',sans-serif] antialiased selection:bg-[#c85a28] selection:text-white">
+<body id="top" class="bg-white text-[#141414] font-['Inter',sans-serif] antialiased selection:bg-[#b54d1e] selection:text-white">
 
     <!-- =====================================================================
          ЕТАП 6: СЕМАНТИЧНИЙ HEADER З АДАПТИВНОЮ НАВІГАЦІЄЮ НА TAILWIND CSS
@@ -32,15 +62,16 @@
     <header class="sticky top-0 z-50 bg-white border-b border-zinc-200 py-3">
         <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
             <!-- Логотип зліва (фіксована ширина, щоб не розпирав екран на 320px) -->
-            <a href="#" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28] rounded" aria-label="На головну — Архітектурне бюро Новий простір">
-                <img src="assets/icons/logo.svg" alt="Новий простір — архітектурне бюро" class="w-[135px] sm:w-[155px] h-auto max-h-8 object-contain object-left">
+            <a href="#top" class="inline-flex items-center min-h-[44px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded" aria-label="На головну — Архітектурне бюро Новий простір">
+                <img src="assets/icons/logo.svg" alt="Новий простір — архітектурне бюро" width="155" height="16" decoding="async" class="w-[135px] sm:w-[155px] h-auto max-h-8 object-contain object-left">
             </a>
 
             <!-- Прихований чекбокс (peer) для відкриття мобільного меню без JS -->
             <input type="checkbox" id="mobile-menu-toggle" class="peer hidden" aria-hidden="true">
 
             <!-- Кнопка гамбургер-меню (видима на мобільних і планшетах до 1024px) -->
-            <label for="mobile-menu-toggle" class="inline-flex lg:hidden items-center justify-center w-11 h-11 shrink-0 border border-zinc-300 rounded-md text-[#141414] hover:border-[#141414] transition cursor-pointer" aria-label="Відкрити мобільне меню">
+            <label for="mobile-menu-toggle" class="inline-flex lg:hidden items-center justify-center w-11 h-11 shrink-0 border border-zinc-300 rounded-md text-[#141414] hover:border-[#141414] transition cursor-pointer">
+                <span class="sr-only">Відкрити мобільне меню</span>
                 <i class="fas fa-bars text-base" aria-hidden="true"></i>
             </label>
 
@@ -53,28 +84,29 @@
                 <!-- Верхня панель мобільного дровера з хрестиком -->
                 <div class="flex lg:hidden items-center justify-between pb-4 mb-5 border-b border-zinc-200">
                     <span class="font-['Raleway',sans-serif] font-bold text-sm tracking-wider">НОВИЙ ПРОСТІР</span>
-                    <label for="mobile-menu-toggle" class="inline-flex items-center justify-center w-10 h-10 border border-zinc-200 rounded-md cursor-pointer" aria-label="Закрити мобільне меню">
+                    <label for="mobile-menu-toggle" class="inline-flex items-center justify-center w-11 h-11 border border-zinc-200 rounded-md cursor-pointer">
+                        <span class="sr-only">Закрити мобільне меню</span>
                         <i class="fas fa-times" aria-hidden="true"></i>
                     </label>
                 </div>
 
                 <!-- Головна навігація (whitespace-nowrap запобігає переносу слів) -->
                 <nav aria-label="Головна навігація">
-                    <ul class="flex flex-col lg:flex-row lg:items-center gap-3.5 lg:gap-6 xl:gap-7 text-sm lg:text-[13px] font-medium text-zinc-800 whitespace-nowrap">
-                        <li><a href="#portfolio" class="block py-1 hover:text-[#c85a28] transition-colors">Портфоліо</a></li>
-                        <li><a href="#calculator" class="block py-1 hover:text-[#c85a28] transition-colors">Калькулятор</a></li>
-                        <li><a href="#process" class="block py-1 hover:text-[#c85a28] transition-colors">Як ми працюємо</a></li>
-                        <li><a href="#reviews" class="block py-1 hover:text-[#c85a28] transition-colors">Про бюро</a></li>
-                        <li><a href="#consultation" class="block py-1 hover:text-[#c85a28] transition-colors">Контакти</a></li>
+                    <ul class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-6 xl:gap-7 text-sm lg:text-[13px] font-medium text-zinc-800 whitespace-nowrap">
+                        <li><a href="#portfolio" class="min-h-[44px] lg:min-h-0 flex items-center py-2 lg:py-1 hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">Портфоліо</a></li>
+                        <li><a href="#calculator" class="min-h-[44px] lg:min-h-0 flex items-center py-2 lg:py-1 hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">Калькулятор</a></li>
+                        <li><a href="#process" class="min-h-[44px] lg:min-h-0 flex items-center py-2 lg:py-1 hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">Як ми працюємо</a></li>
+                        <li><a href="#reviews" class="min-h-[44px] lg:min-h-0 flex items-center py-2 lg:py-1 hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">Про бюро</a></li>
+                        <li><a href="#consultation" class="min-h-[44px] lg:min-h-0 flex items-center py-2 lg:py-1 hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">Контакти</a></li>
                     </ul>
                 </nav>
 
                 <!-- Блок телефону та кнопки CTA справа -->
                 <div class="mt-auto lg:mt-0 pt-6 lg:pt-0 border-t lg:border-t-0 border-zinc-200 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4 shrink-0">
-                    <a href="tel:+380971234567" class="text-sm lg:text-xs font-medium text-zinc-600 hover:text-[#141414] text-center whitespace-nowrap transition-colors">
-                        <i class="fas fa-phone text-[#c85a28] mr-1" aria-hidden="true"></i>+38 (097) 123-45-67
+                    <a href="tel:+380971234567" class="min-h-[44px] lg:min-h-0 inline-flex items-center justify-center text-sm lg:text-xs font-medium text-zinc-600 hover:text-[#141414] text-center whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
+                        <i class="fas fa-phone text-[#b54d1e] mr-1" aria-hidden="true"></i>+38 (097) 123-45-67
                     </a>
-                    <a href="#calculator" class="inline-flex items-center justify-center min-h-[44px] lg:min-h-[38px] px-5 py-2.5 bg-[#c85a28] hover:bg-[#ae481b] active:scale-[0.98] text-white text-xs font-semibold rounded-md whitespace-nowrap transition duration-200">
+                    <a href="#calculator" class="inline-flex items-center justify-center min-h-[44px] lg:min-h-[38px] px-5 py-2.5 bg-[#b54d1e] hover:bg-[#9a3f16] active:scale-[0.98] text-white text-xs font-semibold rounded-md whitespace-nowrap transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] focus-visible:ring-offset-2">
                         Розрахувати
                     </a>
                 </div>
@@ -94,55 +126,61 @@
                     <h1 id="hero-heading" class="font-['Raleway',sans-serif] text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold leading-tight mb-4">
                         Дизайн інтер'єру з прозорою ціною та реальним результатом
                     </h1>
-                    <p class="text-sm sm:text-base font-medium text-zinc-300 min-h-[24px] mt-3">
-                        Реалізуємо під ключ: <span id="typed-text" class="text-[#c85a28] font-semibold"></span>
+                    <p class="text-sm sm:text-base font-medium text-zinc-300 min-h-[48px] mt-3">
+                        Реалізуємо під ключ: <span id="typed-text" class="text-[#e87540] font-semibold"></span>
                     </p>
                     <p class="text-sm sm:text-base text-zinc-400 mb-6 max-w-[48ch]">
                         Створюємо простори без «намальованих» витрат: за фіксованим кошторисом, з 3D-візуалізацією та будівництвом.
                     </p>
 
                     <div class="flex flex-col items-start gap-2.5 mb-7">
-                        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 sm:px-8 py-3.5 bg-[#c85a28] hover:bg-[#ae481b] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold tracking-wide rounded-md shadow-sm transition duration-300">
+                        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[46px] px-6 sm:px-8 py-3.5 bg-[#b54d1e] hover:bg-[#9a3f16] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold tracking-wide rounded-md shadow-sm transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]">
                             <span>РОЗРАХУВАТИ ВАРТІСТЬ</span>
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <p class="text-xs text-zinc-400">Безкоштовно • Розрахунок за 1 хвилину</p>
-                        <a href="#comparison" class="text-xs text-zinc-200 underline hover:text-[#c85a28] transition-colors">
+                        <a href="#comparison" class="inline-flex items-center min-h-[44px] py-2 text-xs text-zinc-200 underline hover:text-[#e87540] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">
                             Дивитись приклад реалізації об'єкта в Києві →
                         </a>
                     </div>
 
-                    <ul class="inline-flex flex-wrap items-center gap-2.5 sm:gap-4 px-3.5 sm:px-4 py-2.5 bg-[#1c1c1e] border border-[#333338] rounded-md text-[11px] sm:text-xs text-zinc-200" aria-label="Ключові показники бюро">
+                    <ul class="inline-flex flex-wrap items-center gap-2.5 sm:gap-4 px-3.5 sm:px-4 py-2.5 bg-[#1c1c1e] border border-[#333338] rounded-md text-[11px] sm:text-xs text-zinc-200">
                         <li><strong>10+</strong> років досвіду</li>
-                        <li class="text-zinc-600" aria-hidden="true">|</li>
+                        <li class="text-zinc-500" aria-hidden="true">|</li>
                         <li><strong>120+</strong> об'єктів</li>
-                        <li class="text-zinc-600" aria-hidden="true">|</li>
+                        <li class="text-zinc-500" aria-hidden="true">|</li>
                         <li><strong>0%</strong> прихованих витрат</li>
                     </ul>
                 </div>
 
-                <figure class="lg:col-span-6">
-                    <div class="lg:col-span-6">
-    <a href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
-       data-fancybox="hero-preview"
-       data-caption="Реалізований інтер'єр — ЖК Новопечерські Липки, 140 м²"
-       class="group relative block w-full h-[320px] sm:h-[400px] rounded-xl overflow-hidden border border-[#333338] shadow-2xl cursor-zoom-in">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
-             alt="Реалізований інтер'єр квартири 140 м²"
-             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
-            <div>
-                <span class="inline-block px-2.5 py-1 mb-2 text-[11px] font-semibold bg-[#c85a28] text-white rounded">Реалізований об'єкт</span>
-                <p class="text-sm font-semibold text-white">ЖК Новопечерські Липки • 140 м²</p>
-                <p class="text-xs text-zinc-300">Натисніть, щоб переглянути у повній якості</p>
+                <figure class="lg:col-span-6 m-0">
+                    <a href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?fm=webp&fit=crop&w=1400&q=80"
+                       data-fancybox="hero-preview"
+                       data-caption="Реалізований інтер'єр — ЖК Новопечерські Липки, 140 м²"
+                       class="group relative block w-full h-[320px] sm:h-[400px] rounded-xl overflow-hidden border border-[#333338] shadow-2xl cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <img src="assets/images/hero.webp"
+                             srcset="assets/images/hero-sm.webp 640w, assets/images/hero.webp 800w"
+                             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 94vw, 550px"
+                             width="800"
+                             height="533"
+                             fetchpriority="high"
+                             decoding="async"
+                             alt="Реалізований інтер'єр квартири 140 м²"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 mb-2 text-[11px] font-semibold bg-[#b54d1e] text-white rounded">Реалізований об'єкт</span>
+                                <p class="text-sm font-semibold text-white">ЖК Новопечерські Липки • 140 м²</p>
+                                <p class="text-xs text-zinc-300">Натисніть, щоб переглянути у повній якості</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0 group-hover:bg-[#b54d1e] transition" aria-hidden="true">
+                                <i class="fas fa-expand" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </a>
+                </figure>
             </div>
-            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0 group-hover:bg-[#c85a28] transition">
-                <i class="fas fa-expand" aria-hidden="true"></i>
-            </span>
-        </div>
-    </a>
-</div>
         </section>
 
         <!-- 2. СЕКЦІЯ ПОРІВНЯННЯ ДО / ПІСЛЯ -->
@@ -153,34 +191,40 @@
                 </h2>
 
                 <figure id="compareContainer" class="relative max-w-[680px] mx-auto h-[300px] sm:h-[380px] rounded-xl overflow-hidden shadow-lg select-none">
-    <img src="assets/images/after.webp"
-         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}"
-         alt="Готовий реалізований інтер'єр з панорамними вікнами"
-         loading="lazy"
-         class="w-full h-full object-cover pointer-events-none">
+                    <img src="assets/images/after.webp"
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}"
+                         alt="Готовий реалізований інтер'єр з панорамними вікнами"
+                         width="568"
+                         height="603"
+                         loading="lazy"
+                         decoding="async"
+                         class="w-full h-full object-cover pointer-events-none">
 
-    <img id="compareBefore"
-         src="assets/images/before.webp"
-         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/before.png';}"
-         alt="Приміщення на етапі чорнового будівництва"
-         loading="lazy"
-         class="absolute inset-0 w-full h-full object-cover pointer-events-none"
-         style="clip-path: inset(0 50% 0 0);">
+                    <img id="compareBefore"
+                         src="assets/images/before.webp"
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/before.png';}"
+                         alt="Приміщення на етапі чорнового будівництва"
+                         width="568"
+                         height="603"
+                         loading="lazy"
+                         decoding="async"
+                         class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                         style="clip-path: inset(0 50% 0 0);">
 
-    <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-black/70 text-white text-xs font-semibold rounded-md pointer-events-none">ДО</span>
-    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-[#c85a28]/90 text-white text-xs font-semibold rounded-md pointer-events-none">ПІСЛЯ</span>
+                    <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-black/75 text-white text-xs font-semibold rounded-md pointer-events-none">ДО</span>
+                    <span class="absolute top-4 right-4 z-10 px-3 py-1 bg-[#b54d1e] text-white text-xs font-semibold rounded-md pointer-events-none">ПІСЛЯ</span>
 
-    <div id="compareDivider" class="absolute top-0 bottom-0 z-10 w-0.5 bg-white pointer-events-none" style="left: 50%;">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#c85a28] border-2 border-white text-white shadow-lg flex items-center justify-center text-xs font-bold">
-            <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
-        </div>
-    </div>
+                    <div id="compareDivider" class="absolute top-0 bottom-0 z-10 w-0.5 bg-white pointer-events-none" style="left: 50%;">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#b54d1e] border-2 border-white text-white shadow-lg flex items-center justify-center text-xs font-bold">
+                            <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
 
-    <input id="compareRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="Порівняння до та після" class="absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize m-0">
-        </figure>
+                    <input id="compareRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="Порівняння до та після" class="absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize m-0">
+                </figure>
 
                 <div class="flex justify-center mt-8">
-                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 sm:px-6 py-3 bg-[#141414] hover:bg-zinc-800 text-white text-[11px] sm:text-xs font-semibold rounded-md text-center transition duration-200">
+                    <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 sm:px-6 py-3 bg-[#141414] hover:bg-zinc-800 text-white text-[11px] sm:text-xs font-semibold rounded-md text-center transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] focus-visible:ring-offset-2">
                         ЧИТАТИ ПОВНИЙ РОЗБІР ЦЬОГО КЕЙСУ: ІДЕЯ → БУДІВНИЦТВО → ФІНАЛ
                     </a>
                 </div>
@@ -191,13 +235,13 @@
         <section class="py-12 md:py-16 lg:py-20 bg-white border-t border-zinc-100" id="calculator" aria-labelledby="calculator-heading">
             <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
                 <div class="text-center max-w-[640px] mx-auto mb-8 md:mb-10">
-                    <span class="inline-block px-3 py-1 bg-zinc-100 border border-zinc-200 rounded text-[11px] font-semibold uppercase tracking-wider text-[#c85a28] mb-3">
+                    <span class="inline-block px-3 py-1 bg-zinc-100 border border-zinc-200 rounded text-[11px] font-semibold uppercase tracking-wider text-[#b54d1e] mb-3">
                         Інтерактивний кошторис
                     </span>
                     <h2 id="calculator-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-[#141414] mb-2">
                         Розрахуйте орієнтовний бюджет проєкту
                     </h2>
-                    <p class="text-xs sm:text-sm text-zinc-500">
+                    <p class="text-xs sm:text-sm text-zinc-600">
                         Оберіть параметри вашого об'єкта — вартість оновлюється миттєво
                     </p>
                 </div>
@@ -211,7 +255,7 @@
                                 <label for="calc-area" class="block text-xs font-semibold text-[#141414]">
                                     Площа об'єкта (м²)
                                 </label>
-                                <span class="text-[11px] font-medium text-zinc-500">20 – 1000 м²</span>
+                                <span class="text-[11px] font-medium text-zinc-600">20 – 1000 м²</span>
                             </div>
 
                             <input type="number"
@@ -225,8 +269,8 @@
                                    inputmode="numeric"
                                    aria-describedby="calc-area-hint calc-error-area"
                                    aria-invalid="false"
-                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm font-semibold lining-nums tabular-nums text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors">
-                            <p id="calc-error-area" role="alert" class="hidden text-xs text-red-500 mt-1.5"></p>
+                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm font-semibold lining-nums tabular-nums text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#b54d1e] transition-colors">
+                            <p id="calc-error-area" role="alert" class="hidden text-xs text-red-600 mt-1.5"></p>
 
                             <label for="calc-area-range" class="sr-only">Повзунок вибору площі об'єкта у квадратних метрах</label>
                             <input type="range"
@@ -236,13 +280,13 @@
                                    step="1"
                                    value="85"
                                    aria-label="Повзунок вибору площі об'єкта у квадратних метрах"
-                                   class="w-full mt-3 accent-[#c85a28] cursor-pointer">
-                            <div class="flex justify-between text-[11px] text-zinc-500 mt-1" aria-hidden="true">
+                                   class="w-full min-h-[44px] mt-1 accent-[#b54d1e] cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-zinc-600 mt-0.5" aria-hidden="true">
                                 <span>20 м²</span>
                                 <span>500 м²</span>
                                 <span>1000 м²</span>
                             </div>
-                            <p id="calc-area-hint" class="text-[11px] text-zinc-500 mt-1">
+                            <p id="calc-area-hint" class="text-[11px] text-zinc-600 mt-1">
                                 Допустимий діапазон: від 20 до 1000 м² (ціле число).
                             </p>
                         </div>
@@ -254,7 +298,7 @@
                             </label>
                             <select id="calc-object-type"
                                     name="calc-object-type"
-                                    class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#c85a28] transition-colors cursor-pointer">
+                                    class="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-zinc-300 rounded-md text-sm text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#b54d1e] transition-colors cursor-pointer">
                                 <option value="apartment" selected>Квартира (коефіцієнт ×1.0)</option>
                                 <option value="house">Приватний будинок (коефіцієнт ×1.15)</option>
                                 <option value="commercial">Комерційний простір / офіс (коефіцієнт ×1.25)</option>
@@ -267,25 +311,25 @@
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="min-w-0">
                                     <input type="radio" id="calc-package-planning" name="calc-package" value="planning" class="peer sr-only">
-                                    <label for="calc-package-planning" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                    <label for="calc-package-planning" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#b54d1e] peer-checked:bg-[#b54d1e]/5 peer-checked:ring-2 peer-checked:ring-[#b54d1e]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#b54d1e]">
                                         <span class="block text-xs font-bold text-[#141414]">Планувальне рішення</span>
-                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$25/м²</span>
+                                        <span class="block text-xs font-semibold text-[#b54d1e] mt-1.5">$25/м²</span>
                                     </label>
                                 </div>
 
                                 <div class="min-w-0">
                                     <input type="radio" id="calc-package-design" name="calc-package" value="design" checked class="peer sr-only">
-                                    <label for="calc-package-design" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                    <label for="calc-package-design" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#b54d1e] peer-checked:bg-[#b54d1e]/5 peer-checked:ring-2 peer-checked:ring-[#b54d1e]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#b54d1e]">
                                         <span class="block text-xs font-bold text-[#141414]">Повний дизайн-проєкт</span>
-                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$55/м²</span>
+                                        <span class="block text-xs font-semibold text-[#b54d1e] mt-1.5">$55/м²</span>
                                     </label>
                                 </div>
 
                                 <div class="min-w-0">
                                     <input type="radio" id="calc-package-turnkey" name="calc-package" value="turnkey" class="peer sr-only">
-                                    <label for="calc-package-turnkey" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#c85a28] peer-checked:bg-[#c85a28]/5 peer-checked:ring-2 peer-checked:ring-[#c85a28]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#c85a28]">
+                                    <label for="calc-package-turnkey" class="flex flex-col justify-between h-full min-h-[76px] p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer transition-all hover:border-zinc-400 peer-checked:border-[#b54d1e] peer-checked:bg-[#b54d1e]/5 peer-checked:ring-2 peer-checked:ring-[#b54d1e]/30 peer-focus-visible:ring-2 peer-focus-visible:ring-[#b54d1e]">
                                         <span class="block text-xs font-bold text-[#141414]">Реалізація «під ключ»</span>
-                                        <span class="block text-xs font-semibold text-[#c85a28] mt-1.5">$95/м²</span>
+                                        <span class="block text-xs font-semibold text-[#b54d1e] mt-1.5">$95/м²</span>
                                     </label>
                                 </div>
                             </div>
@@ -295,25 +339,25 @@
                         <fieldset class="border-0 p-0 m-0">
                             <legend class="block text-xs font-semibold text-[#141414] mb-2.5">Додаткові опції</legend>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label for="calc-supervision" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#c85a28]/70 transition-colors min-w-0">
+                                <label for="calc-supervision" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#b54d1e]/70 transition-colors min-w-0 min-h-[56px]">
                                     <input type="checkbox"
                                            id="calc-supervision"
                                            name="calc-supervision"
-                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#c85a28] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#b54d1e] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]">
                                     <span class="flex flex-col gap-0.5 min-w-0">
                                         <span class="text-xs font-bold text-[#141414]">Авторський нагляд</span>
-                                        <span class="text-[11px] font-semibold text-[#c85a28]">+$600 фіксовано</span>
+                                        <span class="text-[11px] font-semibold text-[#b54d1e]">+$600 фіксовано</span>
                                     </span>
                                 </label>
 
-                                <label for="calc-viz3d" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#c85a28]/70 transition-colors min-w-0">
+                                <label for="calc-viz3d" class="flex items-start gap-3 p-3.5 bg-white border border-zinc-300 rounded-lg cursor-pointer hover:border-[#b54d1e]/70 transition-colors min-w-0 min-h-[56px]">
                                     <input type="checkbox"
                                            id="calc-viz3d"
                                            name="calc-viz3d"
-                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#c85a28] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                           class="w-4 h-4 mt-0.5 shrink-0 accent-[#b54d1e] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]">
                                     <span class="flex flex-col gap-0.5 min-w-0">
                                         <span class="text-xs font-bold text-[#141414]">3D-візуалізація та комплектація</span>
-                                        <span class="text-[11px] font-semibold text-[#c85a28]">+$10/м²</span>
+                                        <span class="text-[11px] font-semibold text-[#b54d1e]">+$10/м²</span>
                                     </span>
                                 </label>
                             </div>
@@ -349,7 +393,7 @@
                         <button type="button"
                                 id="calc-cta-btn"
                                 aria-disabled="false"
-                                class="w-full min-h-[46px] px-5 py-3 bg-[#c85a28] hover:bg-[#ae481b] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#c85a28]">
+                                class="w-full min-h-[46px] px-5 py-3 bg-[#b54d1e] hover:bg-[#9a3f16] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#b54d1e]">
                             Зафіксувати розрахунок і отримати консультацію
                         </button>
 
@@ -370,101 +414,117 @@
                     Портфоліо об'єктів
                 </h2>
 
-                <ul class="flex flex-wrap justify-center gap-2 mb-8" aria-label="Фільтр проєктів">
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md bg-[#141414] text-white text-xs font-medium transition" aria-pressed="true">Усі</button></li>
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Житлові</button></li>
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">Комерційні</button></li>
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">До 100 м²</button></li>
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">100–250 м²</button></li>
-                    <li><button type="button" class="min-h-[40px] px-3.5 py-2 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition" aria-pressed="false">250+ м²</button></li>
-                </ul>
+                <div role="group" aria-label="Фільтр проєктів">
+                    <ul class="flex flex-wrap justify-center gap-2 mb-8">
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md bg-[#141414] text-white text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] focus-visible:ring-offset-2" aria-pressed="true">Усі</button></li>
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]" aria-pressed="false">Житлові</button></li>
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]" aria-pressed="false">Комерційні</button></li>
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]" aria-pressed="false">До 100 м²</button></li>
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]" aria-pressed="false">100–250 м²</button></li>
+                        <li><button type="button" class="min-h-[44px] px-4 py-2.5 rounded-md border border-zinc-300 bg-white hover:border-[#141414] text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]" aria-pressed="false">250+ м²</button></li>
+                    </ul>
+                </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                   <!-- Картка 1: Особняк на березі озера (Твій локальний файл portfolio-1) -->
+                    <!-- Картка 1: Особняк на березі озера (Локальний файл portfolio-1) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
                         <a href="assets/images/portfolio-1.webp" data-fancybox="projects-gallery" data-caption="Особняк на березі озера — 240 м²" class="block overflow-hidden cursor-zoom-in">
                             <img src="assets/images/portfolio-1.webp"
                                  onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-1.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-1.jpg';}"
                                  alt="Сучасний двоповерховий особняк на березі озера"
+                                 width="638"
+                                 height="240"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">ЖИТЛО</span>
-                                <span class="text-zinc-500">240 м²</span>
+                                <span class="text-[#b54d1e]">ЖИТЛО</span>
+                                <span class="text-zinc-600">240 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Особняк на березі озера</h3>
                             <p class="text-sm text-zinc-600 mb-2">Комфортне житло з панорамним склінням та інтеграцією у природний ландшафт.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Особняк на березі озера" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
                         </div>
                     </article>
 
-                    <!-- Картка 2: Сучасний коворкінг у стилі лофт (Твій локальний файл portfolio-2) -->
+                    <!-- Картка 2: Сучасний коворкінг у стилі лофт (Локальний файл portfolio-2) -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
                         <a href="assets/images/portfolio-2.webp" data-fancybox="projects-gallery" data-caption="Сучасний коворкінг у стилі лофт — 450 м²" class="block overflow-hidden cursor-zoom-in">
                             <img src="assets/images/portfolio-2.webp"
                                  onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/portfolio-2.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/portfolio-2.jpg';}"
                                  alt="Інтер'єр сучасного коворкінгу в стилі лофт"
+                                 width="638"
+                                 height="240"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
-                                <span class="text-zinc-500">450 м²</span>
+                                <span class="text-[#b54d1e]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
+                                <span class="text-zinc-600">450 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Сучасний коворкінг у стилі лофт</h3>
                             <p class="text-sm text-zinc-600 mb-2">Простір для IT-компанії з зонами для брейнштормінгу, мітинг-румами та лаунжем.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Сучасний коворкінг у стилі лофт" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
                         </div>
                     </article>
 
-                    <!-- Картка 3: Пентхаус із видовою терасою (Інтер'єр з панорамним виходом на терасу, бетоном і шпоном горіха) -->
+                    <!-- Картка 3: Пентхаус із видовою терасою -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
                         <a href="assets/images/after.webp" data-fancybox="projects-gallery" data-caption="Пентхаус із видовою терасою — 140 м²" class="block overflow-hidden cursor-zoom-in">
                             <img src="assets/images/after.webp"
                                  onerror="if(!this.dataset.t){this.dataset.t=1;this.src='assets/images/after.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='assets/images/after.jpg';}"
                                  alt="Пентхаус із панорамним склінням, видовою терасою, бетоном та дерев'яними панелями"
+                                 width="568"
+                                 height="603"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">ЖИТЛО</span>
-                                <span class="text-zinc-500">140 м²</span>
+                                <span class="text-[#b54d1e]">ЖИТЛО</span>
+                                <span class="text-zinc-600">140 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Пентхаус із видовою терасою</h3>
                             <p class="text-sm text-zinc-600 mb-2">Поєднання натурального шпону горіха, архітектурного бетону та панорамної тераси.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Пентхаус із видовою терасою" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
                         </div>
                     </article>
 
-                    <!-- Картка 4: Резиденція в сосновому лісі (Сучасний будинок зі склом і деревом прямо серед хвойного лісу) -->
+                    <!-- Картка 4: Резиденція в сосновому лісі -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <a href="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Резиденція в сосновому лісі — 310 м²" class="block overflow-hidden cursor-zoom-in">
-                            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80"
+                        <a href="https://images.unsplash.com/photo-1449844908441-8829872d2607?fm=webp&fit=crop&w=1200&q=80" data-fancybox="projects-gallery" data-caption="Резиденція в сосновому лісі — 310 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?fm=webp&fit=crop&w=640&q=75"
+                                 srcset="https://images.unsplash.com/photo-1449844908441-8829872d2607?fm=webp&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1449844908441-8829872d2607?fm=webp&fit=crop&w=800&q=75 800w"
+                                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
                                  alt="Сучасна приватна резиденція з великими вікнами серед густого соснового лісу"
+                                 width="640"
+                                 height="427"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">ЖИТЛО</span>
-                                <span class="text-zinc-500">310 м²</span>
+                                <span class="text-[#b54d1e]">ЖИТЛО</span>
+                                <span class="text-zinc-600">310 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Резиденція в сосновому лісі</h3>
                             <p class="text-sm text-zinc-600 mb-2">Енергоефективний будинок у хвойному лісі з другим світлом та камінною залою.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Резиденція в сосновому лісі" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
@@ -473,20 +533,25 @@
 
                     <!-- Картка 5: Шоурум дизайнерських меблів та інтер'єру -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Шоурум сучасних меблів та світла — 280 м²" class="block overflow-hidden cursor-zoom-in">
-                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                        <a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=webp&fit=crop&w=1200&q=80" data-fancybox="projects-gallery" data-caption="Шоурум сучасних меблів та світла — 280 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=webp&fit=crop&w=640&q=75"
+                                 srcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=webp&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?fm=webp&fit=crop&w=800&q=75 800w"
+                                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
                                  alt="Просторий шоурум дизайнерських меблів та сучасного освітлення"
+                                 width="640"
+                                 height="427"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
-                                <span class="text-zinc-500">280 м²</span>
+                                <span class="text-[#b54d1e]">КОМЕРЦІЙНА НЕРУХОМІСТЬ</span>
+                                <span class="text-zinc-600">280 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Шоурум сучасних меблів та світла</h3>
                             <p class="text-sm text-zinc-600 mb-2">Відкритий експозиційний простір із панорамним склінням, шпонованими панелями та м'якими лаунж-зонами.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Шоурум сучасних меблів та світла" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
@@ -495,20 +560,25 @@
 
                     <!-- Картка 6: Апартаменти преміум-класу у Львові -->
                     <article class="group bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col">
-                        <a href="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" data-fancybox="projects-gallery" data-caption="Апартаменти з панорамою у Львові — 115 м²" class="block overflow-hidden cursor-zoom-in">
-                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+                        <a href="https://images.unsplash.com/photo-1600585154526-990dced4db0d?fm=webp&fit=crop&w=1200&q=80" data-fancybox="projects-gallery" data-caption="Апартаменти з панорамою у Львові — 115 м²" class="block overflow-hidden cursor-zoom-in">
+                            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?fm=webp&fit=crop&w=640&q=75"
+                                 srcset="https://images.unsplash.com/photo-1600585154526-990dced4db0d?fm=webp&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1600585154526-990dced4db0d?fm=webp&fit=crop&w=800&q=75 800w"
+                                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
                                  alt="Сучасний інтер'єр просторих апартаментів у Львові в теплих тонах дерева та каменю"
+                                 width="640"
+                                 height="427"
                                  loading="lazy"
+                                 decoding="async"
                                  class="w-full h-56 object-cover transition duration-300 hover:scale-105">
                         </a>
                         <div class="p-5 sm:p-6 flex flex-col flex-grow gap-2">
                             <div class="flex justify-between text-[11px] font-bold tracking-wider">
-                                <span class="text-[#c85a28]">ЖИТЛО</span>
-                                <span class="text-zinc-500">115 м²</span>
+                                <span class="text-[#b54d1e]">ЖИТЛО</span>
+                                <span class="text-zinc-600">115 м²</span>
                             </div>
                             <h3 class="font-['Raleway',sans-serif] text-lg font-bold">Апартаменти з панорамою у Львові</h3>
                             <p class="text-sm text-zinc-600 mb-2">Авторський інтер'єр із натурального каменю, теплого дуба та сценаріями прихованого освітлення.</p>
-                            <a href="#consultation" class="mt-auto pt-2 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#c85a28] transition-colors">
+                            <a href="#consultation" aria-label="Деталі проєкту: Апартаменти з панорамою у Львові" class="mt-auto min-h-[44px] py-2.5 inline-flex items-center justify-between text-xs font-semibold text-[#141414] group-hover:text-[#b54d1e] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e] rounded">
                                 <span>Деталі проєкту</span>
                                 <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
                             </a>
@@ -517,7 +587,7 @@
                 </div>
 
                 <div class="flex justify-center mt-8">
-                    <button type="button" class="w-full sm:w-auto min-h-[44px] px-6 py-3 border border-zinc-300 hover:border-[#141414] bg-white text-[#141414] text-xs font-semibold rounded-md transition duration-200">
+                    <button type="button" class="w-full sm:w-auto min-h-[44px] px-6 py-3 border border-zinc-300 hover:border-[#141414] bg-white text-[#141414] text-xs font-semibold rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b54d1e]">
                         Переглянути ще 24 реалізовані проєкти
                     </button>
                 </div>
@@ -533,22 +603,22 @@
 
                 <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     <li class="p-6 bg-white border border-zinc-300 rounded-xl hover:shadow-md transition duration-300 flex flex-col gap-2.5">
-                        <img src="assets/icons/estimate.svg" alt="" loading="lazy" class="w-6 h-6 object-contain" width="24" height="24">
+                        <img src="assets/icons/estimate.svg" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain" width="24" height="24">
                         <h3 class="font-['Raleway',sans-serif] text-base font-bold">Прозорий кошторис</h3>
                         <p class="text-xs text-zinc-600">Фіксуємо вартість у договорі до початку робіт.</p>
                     </li>
                     <li class="p-6 bg-white border border-zinc-300 rounded-xl hover:shadow-md transition duration-300 flex flex-col gap-2.5">
-                        <img src="assets/icons/check.svg" alt="" loading="lazy" class="w-6 h-6 object-contain" width="24" height="24">
+                        <img src="assets/icons/check.svg" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain" width="24" height="24">
                         <h3 class="font-['Raleway',sans-serif] text-base font-bold">100% реалізація</h3>
                         <p class="text-xs text-zinc-600">Відповідність фінального результату 3D-візуалізаціям.</p>
                     </li>
                     <li class="p-6 bg-white border border-zinc-300 rounded-xl hover:shadow-md transition duration-300 flex flex-col gap-2.5">
-                        <img src="assets/icons/eye.svg" alt="" loading="lazy" class="w-6 h-6 object-contain" width="24" height="24">
+                        <img src="assets/icons/eye.svg" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain" width="24" height="24">
                         <h3 class="font-['Raleway',sans-serif] text-base font-bold">Авторський нагляд</h3>
                         <p class="text-xs text-zinc-600">Повний супровід будівництва та закупівлі матеріалів.</p>
                     </li>
                     <li class="p-6 bg-white border border-zinc-300 rounded-xl hover:shadow-md transition duration-300 flex flex-col gap-2.5">
-                        <img src="assets/icons/scale.svg" alt="" loading="lazy" class="w-6 h-6 object-contain" width="24" height="24">
+                        <img src="assets/icons/scale.svg" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain" width="24" height="24">
                         <h3 class="font-['Raleway',sans-serif] text-base font-bold">Досвід та масштаб</h3>
                         <p class="text-xs text-zinc-600">Проєктуємо об'єкти від 60 до 1500+ м².</p>
                     </li>
@@ -558,120 +628,121 @@
 
         <!-- 6. СЕКЦІЯ ВІДГУКІВ -->
         <section class="py-12 md:py-16 lg:py-20 bg-[#141414] text-white border-t border-[#242427]" id="reviews" aria-labelledby="reviews-heading">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-        <h2 id="reviews-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-3">
-            Відгуки наших клієнтів
-        </h2>
-        <p class="text-xs text-zinc-400 text-center mb-10">
-            Реальні враження власників реалізованих квартир, будинків та комерційних об'єктів
-        </p>
+            <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+                <h2 id="reviews-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-3">
+                    Відгуки наших клієнтів
+                </h2>
+                <p class="text-xs text-zinc-400 text-center mb-10">
+                    Реальні враження власників реалізованих квартир, будинків та комерційних об'єктів
+                </p>
 
-        <div class="swiper reviews-swiper pb-12 [--swiper-theme-color:#c85a28] [--swiper-navigation-size:24px]">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «Кошторис зафіксували до початку ремонту, і фінальна сума не змінилась ні на гривню. Квартиру 86 м² у Львові здали точно в обіцяний термін.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ОК</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Олександр Коваленко</h4>
-                            <p class="text-xs text-zinc-400">ЖК «Велика Британія», 86 м²</p>
+                <div class="swiper reviews-swiper pb-14 [--swiper-theme-color:#e87540] [--swiper-navigation-size:24px]">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «Кошторис зафіксували до початку ремонту, і фінальна сума не змінилась ні на гривню. Квартиру 86 м² у Львові здали точно в обіцяний термін.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">ОК</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Олександр Коваленко</h3>
+                                    <p class="text-xs text-zinc-400">ЖК «Велика Британія», 86 м²</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «Неймовірно зручний авторський нагляд: ми майже не приїжджали на об'єкт, усі фотозвіти та погодження матеріалів відбувалися онлайн.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">МР</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Марія Рева</h3>
+                                    <p class="text-xs text-zinc-400">Приватний будинок, Сокільники</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «Продумали ергономіку нашого офісу до сантиметра: світлі переговорні, тиха зона для розробників та якісна акустика.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">ДМ</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Дмитро Мельник</h3>
+                                    <p class="text-xs text-zinc-400">IT-офіс на вул. Науковій, 210 м²</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «3D-візуалізації на 100% збіглися з результатом після ремонту. Особливо сподобалась робота зі світлом і прихованим зберіганням.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">ІТ</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Ірина Ткачук</h3>
+                                    <p class="text-xs text-zinc-400">Апартаменти у центрі, 64 м²</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «Замовляли проєктування кав'ярні під ключ. Команда допомогла з інженерними мережами, освітленням та меблями власного виробництва.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">АС</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Андрій Савченко</h3>
+                                    <p class="text-xs text-zinc-400">Комерційний простір, 115 м²</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
+                            <div>
+                                <div role="img" class="text-[#e87540] text-xs mb-3" aria-label="Рейтинг 5 з 5 зірок">★★★★★</div>
+                                <p class="text-sm text-zinc-300 leading-relaxed italic">
+                                    «Попередній розрахунок у калькуляторі чітко зорієнтував нас за бюджетом ще до першої зустрічі. Реалізація під ключ пройшла спокійно та точно за графіком.»
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
+                                <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#e87540] text-[#ff9466] font-bold text-xs flex items-center justify-center shrink-0" aria-hidden="true">ОБ</div>
+                                <div>
+                                    <h3 class="font-semibold text-sm text-white">Олена Бондаренко</h3>
+                                    <p class="text-xs text-zinc-400">Дворівневий пентхаус, 145 м²</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «Неймовірно зручний авторський нагляд: ми майже не приїжджали на об'єкт, усі фотозвіти та погодження матеріалів відбувалися онлайн.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">МР</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Марія Рева</h4>
-                            <p class="text-xs text-zinc-400">Приватний будинок, Сокільники</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «Продумали ергономіку нашого офісу до сантиметра: світлі переговорні, тиха зона для розробників та якісна акустика.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ДМ</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Дмитро Мельник</h4>
-                            <p class="text-xs text-zinc-400">IT-офіс на вул. Науковій, 210 м²</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «3D-візуалізації на 100% збіглися з результатом після ремонту. Особливо сподобалась робота зі світлом і прихованим зберіганням.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ІТ</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Ірина Ткачук</h4>
-                            <p class="text-xs text-zinc-400">Апартаменти у центрі, 64 м²</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «Замовляли проєктування кав'ярні під ключ. Команда допомогла з інженерними мережами, освітленням та меблями власного виробництва.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">АС</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Андрій Савченко</h4>
-                            <p class="text-xs text-zinc-400">Комерційний простір, 115 м²</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
-                    <div>
-                        <div class="text-[#c85a28] text-xs mb-3" aria-label="Рейтинг 5 з 5">★★★★★</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed italic">
-                            «Попередній розрахунок у калькуляторі чітко зорієнтував нас за бюджетом ще до першої зустрічі. Реалізація під ключ пройшла спокійно та точно за графіком.»
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 pt-3 border-t border-[#2c2c30]">
-                        <div class="w-10 h-10 rounded-full bg-[#c85a28]/20 border border-[#c85a28] text-[#c85a28] font-bold text-xs flex items-center justify-center shrink-0">ОБ</div>
-                        <div>
-                            <h4 class="font-semibold text-sm text-white">Олена Бондаренко</h4>
-                            <p class="text-xs text-zinc-400">Дворівневий пентхаус, 145 м²</p>
-                        </div>
-                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
                 </div>
             </div>
+        </section>
 
-            <div class="swiper-pagination"></div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
-        </div>
-    </div>
-    </section>
-<!-- 7. СЕКЦІЯ КОНСУЛЬТАЦІЇ (ЛР №9: Адаптивна форма + клієнтська валідація) -->
+        <!-- 7. СЕКЦІЯ КОНСУЛЬТАЦІЇ (ЛР №9: Адаптивна форма + клієнтська валідація) -->
         <section class="py-12 md:py-16 lg:py-20 bg-[#141414] text-white" id="consultation" aria-labelledby="consultation-heading">
             <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
                 <h2 id="consultation-heading" class="font-['Raleway',sans-serif] text-xl sm:text-2xl md:text-[28px] font-bold text-center mb-2">
@@ -687,10 +758,10 @@
                     <!-- Поле 1: Ім'я -->
                     <div>
                         <label for="username" class="block text-xs font-semibold mb-1.5">
-                            Ім'я <span class="text-[#c85a28]" aria-hidden="true">*</span>
+                            Ім'я <span class="text-[#e87540]" aria-hidden="true">*</span>
                         </label>
                         <input type="text" id="username" name="username" placeholder="Сергій" autocomplete="name" aria-describedby="usernameError" aria-invalid="false"
-                               class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                               class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87540]">
                         <p id="usernameError" class="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
                     </div>
 
@@ -698,19 +769,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label for="email" class="block text-xs font-semibold mb-1.5">
-                                Електронна пошта <span class="text-[#c85a28]" aria-hidden="true">*</span>
+                                Електронна пошта <span class="text-[#e87540]" aria-hidden="true">*</span>
                             </label>
                             <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" aria-describedby="emailError" aria-invalid="false"
-                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87540]">
                             <p id="emailError" class="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
                         </div>
 
                         <div>
                             <label for="phone" class="block text-xs font-semibold mb-1.5">
-                                Номер телефону <span class="text-[#c85a28]" aria-hidden="true">*</span>
+                                Номер телефону <span class="text-[#e87540]" aria-hidden="true">*</span>
                             </label>
                             <input type="tel" id="phone" name="phone" placeholder="+380971234567" autocomplete="tel" aria-describedby="phoneHint phoneError" aria-invalid="false"
-                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                   class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87540]">
                             <span id="phoneHint" class="block text-[10px] text-zinc-400 mt-1">Формат: +380XXXXXXXXX (без пробілів)</span>
                             <p id="phoneError" class="hidden text-xs text-red-400 mt-1" role="alert"></p>
                         </div>
@@ -720,12 +791,12 @@
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <label for="message" class="block text-xs font-semibold">
-                                Ваше повідомлення <span class="text-[#c85a28]" aria-hidden="true">*</span>
+                                Ваше повідомлення <span class="text-[#e87540]" aria-hidden="true">*</span>
                             </label>
                             <span id="messageCounter" class="text-[11px] text-zinc-400">0 / 500 символів</span>
                         </div>
                         <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Розкажіть коротко про ваш об'єкт, площу та побажання..." aria-describedby="messageError" aria-invalid="false"
-                                  class="w-full px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-500 transition-colors resize-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]"></textarea>
+                                  class="w-full px-3.5 py-2.5 bg-[#242427] border border-[#333338] rounded-md text-sm text-white placeholder-zinc-400 transition-colors resize-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e87540]"></textarea>
                         <p id="messageError" class="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
                     </div>
 
@@ -733,16 +804,16 @@
                     <div>
                         <div class="flex items-start gap-2.5 text-xs text-zinc-300">
                             <input type="checkbox" id="agreement" name="agreement" aria-describedby="agreementError" aria-invalid="false"
-                                   class="w-4 h-4 mt-0.5 shrink-0 accent-[#c85a28] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a28]">
+                                   class="w-4 h-4 mt-0.5 shrink-0 accent-[#b54d1e] rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e87540]">
                             <label for="agreement" class="cursor-pointer select-none">
-                                Я даю згоду на обробку моїх персональних даних згідно з політикою конфіденційності <span class="text-[#c85a28]" aria-hidden="true">*</span>
+                                Я даю згоду на обробку моїх персональних даних згідно з політикою конфіденційності <span class="text-[#e87540]" aria-hidden="true">*</span>
                             </label>
                         </div>
                         <p id="agreementError" class="hidden text-xs text-red-400 mt-1.5" role="alert"></p>
                     </div>
 
                     <!-- Кнопка відправки -->
-                    <button type="submit" class="w-full min-h-[46px] py-3.5 bg-[#c85a28] hover:bg-[#ae481b] active:scale-[0.99] text-white text-xs sm:text-sm font-bold tracking-wide rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1c1e]">
+                    <button type="submit" class="w-full min-h-[46px] py-3.5 bg-[#b54d1e] hover:bg-[#9a3f16] active:scale-[0.99] text-white text-xs sm:text-sm font-bold tracking-wide rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1c1e]">
                         НАДІСЛАТИ ЗАПИТ НА КОНСУЛЬТАЦІЮ
                     </button>
 
@@ -760,44 +831,44 @@
     <footer class="bg-[#0f0f10] text-zinc-400 pt-14 pb-8 text-xs">
         <div class="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div class="flex flex-col items-start gap-3">
-                <a href="#" class="font-['Raleway',sans-serif] text-white text-sm font-bold tracking-wider">НОВИЙ ПРОСТІР</a>
+                <a href="#top" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] font-['Raleway',sans-serif] text-white text-sm font-bold tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">НОВИЙ ПРОСТІР</a>
                 <p class="text-zinc-400 leading-relaxed">Дизайн інтер'єру та архітектурне проєктування з фіксованим бюджетом.</p>
-                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#242427] hover:bg-[#c85a28] text-white text-xs font-semibold rounded-md transition duration-200">
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#242427] hover:bg-[#b54d1e] text-white text-xs font-semibold rounded-md transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                     <i class="fab fa-telegram-plane text-sm" aria-hidden="true"></i>
                     <span>Написати в Telegram</span>
                 </a>
             </div>
 
             <nav aria-label="Навігація у підвалі">
-                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-3">Навігація</h2>
-                <ul class="flex flex-col gap-2">
-                    <li><a href="#portfolio" class="hover:text-white transition-colors">Портфоліо</a></li>
-                    <li><a href="#calculator" class="hover:text-white transition-colors">Калькулятор</a></li>
-                    <li><a href="#process" class="hover:text-white transition-colors">Як ми працюємо</a></li>
-                    <li><a href="#reviews" class="hover:text-white transition-colors">Про бюро</a></li>
+                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-2">Навігація</h2>
+                <ul class="flex flex-col gap-0.5 lg:gap-1.5">
+                    <li><a href="#portfolio" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Портфоліо</a></li>
+                    <li><a href="#calculator" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Калькулятор</a></li>
+                    <li><a href="#process" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Як ми працюємо</a></li>
+                    <li><a href="#reviews" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Про бюро</a></li>
                 </ul>
             </nav>
 
             <div>
-                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-3">Контакти</h2>
-                <address class="not-italic flex flex-col gap-2 mb-3">
-                    <p><a href="tel:+380971234567" class="hover:text-white transition-colors">+38 (097) 123-45-67</a></p>
-                    <p><a href="mailto:info@novyiprostir.ua" class="hover:text-white transition-colors">info@novyiprostir.ua</a></p>
-                    <p>м. Київ / м. Львів</p>
+                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-2">Контакти</h2>
+                <address class="not-italic flex flex-col gap-0.5 lg:gap-1.5 mb-4">
+                    <p><a href="tel:+380971234567" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">+38 (097) 123-45-67</a></p>
+                    <p><a href="mailto:info@novyiprostir.ua" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">info@novyiprostir.ua</a></p>
+                    <p class="py-1">м. Київ / м. Львів</p>
                 </address>
-                <ul class="flex gap-2.5" aria-label="Соціальні мережі">
+                <ul class="flex gap-3">
                     <li>
-                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-[#242427] hover:bg-[#c85a28] text-white inline-flex items-center justify-center transition duration-200">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-[#242427] hover:bg-[#b54d1e] text-white inline-flex items-center justify-center transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                             <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
                     </li>
                     <li>
-                        <a href="#" aria-label="Telegram" class="w-9 h-9 rounded-full bg-[#242427] hover:bg-[#c85a28] text-white inline-flex items-center justify-center transition duration-200">
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-11 h-11 rounded-full bg-[#242427] hover:bg-[#b54d1e] text-white inline-flex items-center justify-center transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                             <i class="fab fa-telegram-plane" aria-hidden="true"></i>
                         </a>
                     </li>
                     <li>
-                        <a href="#" aria-label="Behance" class="w-9 h-9 rounded-full bg-[#242427] hover:bg-[#c85a28] text-white inline-flex items-center justify-center transition duration-200">
+                        <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="w-11 h-11 rounded-full bg-[#242427] hover:bg-[#b54d1e] text-white inline-flex items-center justify-center transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                             <i class="fab fa-behance" aria-hidden="true"></i>
                         </a>
                     </li>
@@ -805,12 +876,12 @@
             </div>
 
             <div>
-                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-3">Документи</h2>
-                <ul class="flex flex-col gap-2">
-                    <li><a href="#" class="hover:text-white transition-colors">Типовий договір підряду</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">Політика конфіденційності</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">Публічна оферта</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">Умови використання</a></li>
+                <h2 class="font-['Raleway',sans-serif] text-white text-sm font-bold mb-2">Документи</h2>
+                <ul class="flex flex-col gap-0.5 lg:gap-1.5">
+                    <li><a href="#consultation" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Типовий договір підряду</a></li>
+                    <li><a href="#consultation" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Політика конфіденційності</a></li>
+                    <li><a href="#consultation" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Публічна оферта</a></li>
+                    <li><a href="#consultation" class="inline-flex items-center min-h-[44px] lg:min-h-[32px] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">Умови використання</a></li>
                 </ul>
             </div>
         </div>
@@ -820,32 +891,32 @@
         </div>
     </footer>
 
-<!-- Етап 11: Доступне модальне вікно успішної валідації -->
+    <!-- Етап 11: Доступне модальне вікно успішної валідації -->
     <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="bg-[#1c1c1e] border border-[#333338] text-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center flex flex-col items-center gap-4">
             <div class="w-14 h-14 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-2xl" aria-hidden="true">
                 <i class="fas fa-check"></i>
             </div>
-            <h3 id="modalTitle" class="font-['Raleway',sans-serif] text-xl font-bold">Дякуємо!</h3>
+            <h2 id="modalTitle" class="font-['Raleway',sans-serif] text-xl font-bold">Дякуємо!</h2>
             <p class="text-sm text-zinc-300 leading-relaxed">
                 Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання.
             </p>
-            <button type="button" id="closeModalBtn" class="mt-2 w-full sm:w-auto min-h-[44px] px-8 py-2.5 bg-[#c85a28] hover:bg-[#ae481b] text-white text-sm font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <button type="button" id="closeModalBtn" class="mt-2 w-full sm:w-auto min-h-[44px] px-8 py-2.5 bg-[#b54d1e] hover:bg-[#9a3f16] text-white text-sm font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                 Закрити
             </button>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="assets/js/plugins.js"></script>
+    <!-- Відкладене послідовне завантаження скриптів (defer не блокує рендер і зберігає порядок) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+    <script src="assets/js/plugins.js" defer></script>
 
     <!-- Підключення клієнтської валідації (ЛР №9) -->
-    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/validation.js" defer></script>
 
     <!-- Підключення інтерактивного калькулятора бюджету (ЛР №11) -->
-    <script src="assets/js/widget.js"></script>
-   
+    <script src="assets/js/widget.js" defer></script>
 </body>
 </html>

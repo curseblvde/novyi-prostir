@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+*.log
+lighthouse-*.json
+lighthouse-*.html
+.DS_Store
+Thumbs.db

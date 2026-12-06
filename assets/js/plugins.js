@@ -28,6 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev'
             },
+            a11y: {
+                prevSlideMessage: 'Попередній відгук',
+                nextSlideMessage: 'Наступний відгук',
+                firstSlideMessage: 'Це перший відгук',
+                lastSlideMessage: 'Це останній відгук',
+                paginationBulletMessage: 'Перейти до відгуку {{index}}'
+            },
             breakpoints: {
                 320: { slidesPerView: 1 },
                 768: { slidesPerView: 2 },
@@ -37,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (typeof Fancybox !== 'undefined') {
-        Fancybox.bind('[data-fancybox="projects-gallery"]', {
+        Fancybox.bind('[data-fancybox]', {
             Carousel: { Transition: 'fade' },
             Images: { Panzoom: { maxScale: 3 } }
         });
