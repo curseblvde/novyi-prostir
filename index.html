@@ -636,7 +636,7 @@
                     Реальні враження власників реалізованих квартир, будинків та комерційних об'єктів
                 </p>
 
-                <div class="swiper reviews-swiper pb-14 [--swiper-theme-color:#e87540] [--swiper-navigation-size:24px]">
+                <div class="swiper reviews-swiper [--swiper-theme-color:#e87540] [--swiper-navigation-size:18px]">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide h-auto bg-[#1c1c1e] p-6 rounded-xl border border-[#333338] flex flex-col justify-between gap-5">
                             <div>
@@ -734,10 +734,17 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
+                <!-- Нижня панель керування Swiper (винесена під картки, без перекриття тексту) -->
+                <div class="reviews-controls mt-8 flex items-center justify-center gap-3 min-[380px]:gap-6">
+                    <button type="button"
+                            class="swiper-button-prev shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                            aria-label="Попередній відгук"></button>
                     <div class="swiper-pagination"></div>
-                    <div class="swiper-button-prev"></div>
-                    <div class="swiper-button-next"></div>
+                    <button type="button"
+                            class="swiper-button-next shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                            aria-label="Наступний відгук"></button>
                 </div>
             </div>
         </section>

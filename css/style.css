@@ -47,48 +47,92 @@ body {
     font-size: 7px;
 }
 
-/* Доступні мобільні тач-зони (>= 44x44 px) для пагінації та навігації Swiper */
-.reviews-swiper {
-    padding-bottom: 3.5rem;
-}
-
-.reviews-swiper .swiper-pagination {
-    bottom: 0 !important;
-    display: flex;
-    justify-content: center;
+/* Нижня панель керування Swiper під картками відгуків (static, без перекриття карток, >= 44x44 px) */
+#reviews .reviews-controls .swiper-button-prev,
+#reviews .reviews-controls .swiper-button-next {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: #242427;
+    border: 1px solid #52525b;
+    color: #ffffff;
+    display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.reviews-swiper .swiper-pagination-bullet {
-    width: 44px;
+#reviews .reviews-controls .swiper-button-prev:hover,
+#reviews .reviews-controls .swiper-button-next:hover {
+    background-color: #b54d1e;
+    border-color: #b54d1e;
+}
+
+#reviews .reviews-controls .swiper-button-prev::after,
+#reviews .reviews-controls .swiper-button-next::after {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#reviews .reviews-controls .swiper-pagination {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+@media (min-width: 480px) {
+    #reviews .reviews-controls .swiper-pagination {
+        gap: 2px;
+    }
+}
+
+#reviews .reviews-controls .swiper-pagination-bullet {
+    position: relative;
+    width: 28px;
     height: 44px;
     margin: 0 !important;
-    padding: 17px;
-    background-color: rgba(255, 255, 255, 0.45);
-    background-clip: content-box;
+    background: transparent !important;
     opacity: 1;
-    border-radius: 9999px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
-.reviews-swiper .swiper-pagination-bullet-active {
-    background-color: #e87540;
+@media (min-width: 480px) {
+    #reviews .reviews-controls .swiper-pagination-bullet {
+        width: 44px;
+    }
 }
 
-.reviews-swiper .swiper-button-prev,
-.reviews-swiper .swiper-button-next {
-    width: 44px;
-    height: 44px;
+#reviews .reviews-controls .swiper-pagination-bullet::before {
+    content: "";
+    width: 10px;
+    height: 10px;
     border-radius: 9999px;
-    background-color: rgba(20, 20, 20, 0.88);
-    border: 1px solid #333338;
-    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.45);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.reviews-swiper .swiper-button-prev::after,
-.reviews-swiper .swiper-button-next::after {
-    font-size: 16px;
-    font-weight: 700;
+#reviews .reviews-controls .swiper-pagination-bullet-active::before {
+    background-color: #e87540;
+    transform: scale(1.15);
+}
+
+#reviews .reviews-controls .swiper-pagination-bullet:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
 }

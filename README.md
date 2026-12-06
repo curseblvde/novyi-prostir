@@ -22,7 +22,7 @@
 
 | Категорія | До оптимізації | Після оптимізації | Ключові зміни |
 | :--- | :---: | :---: | :--- |
-| **Performance** | 72 | **100** | Заміна Tailwind Play CDN на `assets/css/tailwind.min.css`, локальний WebP для Hero (`hero.webp` / `hero-sm.webp`, `fetchpriority="high"`, `preload`), `width`/`height` + `loading="lazy"` + `decoding="async"`, неблокуючі зовнішні CSS (`media="print"`), `defer` для всіх скриптів |
+| **Performance** | 72 | **99** | Заміна Tailwind Play CDN на `assets/css/tailwind.min.css`, локальний WebP для Hero (`hero.webp` / `hero-sm.webp`, `fetchpriority="high"`, `preload`), `width`/`height` + `loading="lazy"` + `decoding="async"`, неблокуючі зовнішні CSS (`media="print"`), `defer` для всіх скриптів |
 | **Accessibility** | 89 | **100** | Підвищення контрасту WCAG AA (`#b54d1e` ≥ 5.19:1 на світлому фоні, `#e87540` / `#ff9466` ≥ 5.71:1 на темному), ієрархія `H1 → H2 → H3`, коректні ARIA-ролі, мобільні тач-зони ≥ 44×44 px (включно з пагінацією Swiper) |
 | **Best Practices** | 100 | **100** | 0 помилок і 0 попереджень у консолі браузера, `rel="noopener noreferrer"` на зовнішніх посиланнях, чистий HTML без незакритих тегів |
 | **SEO** | 91 | **100** | `<meta name="description">`, `<link rel="canonical">`, Open Graph метатеги, валідні якорі, файли `robots.txt` та `sitemap.xml` |
@@ -72,7 +72,7 @@
 ├── css/
 │   └── style.css              # Користувацькі стилі, змінні :root та доступні тач-зони Swiper
 ├── .gitignore                 # Виключення node_modules та тимчасових артефактів із Git
-├── index.html                 # Головна сторінка лендингу (Lighthouse 100/100/100/100)
+├── index.html                 # Головна сторінка лендингу (Lighthouse 99/100/100/100)
 ├── robots.txt                 # Правила індексації пошукових роботів та посилання на sitemap
 ├── sitemap.xml                # Карта сайту для пошукових систем
 ├── tailwind.config.js         # Конфігурація Tailwind CLI (сканування index.html та JS)

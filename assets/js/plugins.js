@@ -21,12 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 pauseOnMouseEnter: true
             },
             pagination: {
-                el: '.swiper-pagination',
+                el: '#reviews .swiper-pagination',
                 clickable: true
             },
             navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev'
+                nextEl: '#reviews .swiper-button-next',
+                prevEl: '#reviews .swiper-button-prev'
             },
             a11y: {
                 prevSlideMessage: 'Попередній відгук',
